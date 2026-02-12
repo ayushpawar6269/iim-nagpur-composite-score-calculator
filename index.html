@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IIM Nagpur | Composite Score Dashboard</title>
+
+<style>
+:root{
+    --iim-maroon:#7a0019;
+    --iim-gold:#c9a227;
+    --light-bg:#f8f8f8;
+    --card-bg:#ffffff;
+    --text-dark:#222;
+    --success:#1e7e34;
+    --danger:#b02a37;
+}
+
+body{
+    margin:0;
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    background:var(--light-bg);
+}
+
+/* Header */
+.header{
+    background:var(--iim-maroon);
+    color:white;
+    padding:20px 40px;
+}
+
+.header h1{
+    margin:0;
+    font-size:22px;
+    letter-spacing:0.5px;
+}
+
+.header span{
+    font-size:14px;
+    opacity:0.9;
+}
+
+/* Container */
+.container{
+    max-width:1100px;
+    margin:30px auto;
+    padding:0 20px;
+}
+
+/* Card */
+.card{
+    background:var(--card-bg);
+    padding:25px;
+    border-radius:8px;
+    box-shadow:0 4px 20px rgba(0,0,0,0.06);
+    margin-bottom:25px;
+}
+
+/* Grid Layout */
+.form-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr 1fr;
+    gap:20px;
+}
+
+input, select{
+    padding:10px;
+    border:1px solid #ccc;
+    border-radius:5px;
+    width:100%;
+    font-size:14px;
+}
+
+label{
+    font-size:13px;
+    font-weight:600;
+    margin-bottom:6px;
+    display:block;
+    color:#444;
+}
+
+.slider{
+    grid-column: span 3;
+}
+
+input[type=range]{
+    width:100%;
+}
+
+button{
+    margin-top:20px;
+    background:var(--iim-maroon);
+    color:white;
+    border:none;
+    padding:12px;
+    border-radius:5px;
+    font-weight:600;
+    cursor:pointer;
+    width:100%;
+}
+
+button:hover{
+    background:#5e0013;
+}
+
+/* Dashboard */
+.dashboard{
+    display:grid;
+    grid-template-columns:300px 1fr;
+    gap:25px;
+}
+
+.score-box{
+    text-align:center;
+    padding:20px;
+    border:2px solid var(--iim-gold);
+    border-radius:8px;
+}
+
+.score-box h2{
+    margin:0;
+    font-size:40px;
+    color:var(--iim-maroon);
+}
+
+.score-box p{
+    margin:5px 0;
+    font-size:14px;
+}
+
+.status{
+    margin-top:10px;
+    padding:8px;
+    border-radius:5px;
+    font-weight:600;
+}
+
+.success{ background:#e9f7ef; color:var(--success);}
+.danger{ background:#fdecea; color:var(--danger);}
+
+/* Progress bars */
+.bar-container{
+    margin-bottom:15px;
+}
+
+.bar-label{
+    font-size:13px;
+    margin-bottom:4px;
+}
+
+.bar{
+    height:14px;
+    background:#e4e4e4;
+    border-radius:6px;
+    overflow:hidden;
+}
+
+.fill{
+    height:100%;
+    background:var(--iim-maroon);
+    width:0%;
+    transition:width 1s ease-in-out;
+}
+
+footer{
+    text-align:center;
+    font-size:12px;
+    padding:20px;
+    color:#666;
+}
+
+@media(max-width:900px){
+    .form-grid{grid-template-columns:1fr 1fr;}
+    .slider{grid-column: span 2;}
+    .dashboard{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+<h1>Indian Institute of Management Nagpur</h1>
+<span>Composite Score Evaluation Dashboard – Stage 3 Final Selection</span>
+</div>
+
+<div class="container">
+
+<div class="card">
+<div class="form-grid">
+
+<div>
+<label>CAT Score</label>
+<input type="number" id="catScore">
+</div>
+
+<div class="slider">
+<label>Personal Interview (PI) Score: <span id="piVal">5</span></label>
+<input type="range" id="piScore" min="0" max="10" step="0.1" value="5" oninput="piVal.innerText=this.value">
+</div>
+
+<div>
+<label>10th %</label>
+<input type="number" id="tenth">
+</div>
+
+<div>
+<label>12th %</label>
+<input type="number" id="twelfth">
+</div>
+
+<div>
+<label>UG %</label>
+<input type="number" id="ug">
+</div>
+
+<div>
+<label>Work Experience (Months)</label>
+<input type="number" id="workExp">
+</div>
+
+<div>
+<label>Bachelor Degree</label>
+<select id="degree">
+<option value="eng">Engineering</option>
+<option value="noneng">Non-Engineering</option>
+</select>
+</div>
+
+<div>
+<label>Gender</label>
+<select id="gender">
+<option value="male">Male</option>
+<option value="female">Female</option>
+<option value="trans">Transgender</option>
+</select>
+</div>
+
+<div>
+<label>Category</label>
+<select id="category">
+<option value="general">General</option>
+<option value="ews">EWS</option>
+<option value="ncobc">NC-OBC</option>
+<option value="sc">SC</option>
+<option value="st">ST</option>
+<option value="pwd">PWD</option>
+</select>
+</div>
+
+</div>
+
+<button onclick="calculate()">Generate Composite Score</button>
+</div>
+
+<div id="dashboardArea"></div>
+
+</div>
+
+<footer>
+Disclaimer: This is an unofficial estimation tool based on published admission criteria of IIM Nagpur. 
+Final admission decisions are solely determined by IIM Nagpur.
+</footer>
+
+<script>
+const MAX_CAT=124;
+const CUTOFFS={
+general:4.03469,
+ews:3.83104,
+ncobc:3.79668,
+sc:3.04358,
+st:1.93106,
+pwd:1.33187
+};
+
+function rating10_12(p){
+if(p<=55)return 1;
+if(p<=60)return 3;
+if(p<=70)return 4;
+if(p<=80)return 5;
+if(p<=90)return 9;
+return 10;
+}
+
+function ratingUG(p){
+if(p<=55)return 1;
+if(p<=60)return 3;
+if(p<=70)return 5;
+if(p<=80)return 6;
+if(p<=90)return 9;
+return 10;
+}
+
+function calculateWE(m){
+if(m<6)return 0;
+if(m<12)return 5;
+if(m<18)return 9;
+if(m<=24)return 10;
+if(m<30)return 7;
+if(m<36)return 3;
+return 0;
+}
+
+function calculate(){
+
+const cat=parseFloat(catScore.value);
+const pi=parseFloat(piScore.value);
+const tenth=parseFloat(document.getElementById("tenth").value);
+const twelfth=parseFloat(document.getElementById("twelfth").value);
+const ug=parseFloat(document.getElementById("ug").value);
+const work=parseFloat(document.getElementById("workExp").value);
+const degree=document.getElementById("degree").value;
+const gender=document.getElementById("gender").value;
+const category=document.getElementById("category").value;
+
+if(isNaN(cat)||isNaN(pi)||isNaN(tenth)||isNaN(twelfth)||isNaN(ug)||isNaN(work)){
+alert("Please complete all fields.");
+return;
+}
+
+const catNorm=(cat/MAX_CAT)*10;
+const pap=(0.01*rating10_12(tenth))+(0.02*rating10_12(twelfth))+(0.03*ratingUG(ug));
+const we=calculateWE(work);
+const adi=degree==="noneng"?10:0;
+const gdi=(gender==="female"||gender==="trans")?10:0;
+
+const catCon=0.45*catNorm;
+const piCon=0.25*pi;
+const papCon=0.06*pap;
+const weCon=0.09*we;
+const adiCon=0.05*adi;
+const gdiCon=0.10*gdi;
+
+const fs=catCon+piCon+papCon+weCon+adiCon+gdiCon;
+const diff=fs-CUTOFFS[category];
+
+let statusClass=diff>=0?"success":"danger";
+let statusText=diff>=0?
+`Above Cutoff by +${diff.toFixed(4)}`:
+`Below Cutoff by ${diff.toFixed(4)} (Need +${Math.abs(diff).toFixed(4)})`;
+
+document.getElementById("dashboardArea").innerHTML=`
+<div class="card dashboard">
+<div class="score-box">
+<h2>${fs.toFixed(4)}</h2>
+<p>Final Composite Score</p>
+<div class="status ${statusClass}">
+${statusText}
+</div>
+</div>
+
+<div>
+${createBar("CAT Contribution",catCon)}
+${createBar("PI Contribution",piCon)}
+${createBar("PAP Contribution",papCon)}
+${createBar("Work Experience",weCon)}
+${createBar("Academic Diversity",adiCon)}
+${createBar("Gender Diversity",gdiCon)}
+</div>
+
+</div>`;
+}
+
+function createBar(label,value){
+return `
+<div class="bar-container">
+<div class="bar-label">${label}</div>
+<div class="bar">
+<div class="fill" style="width:${value*10}%"></div>
+</div>
+</div>`;
+}
+</script>
+
+</body>
+</html>
